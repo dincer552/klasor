@@ -1,9 +1,5 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
 
-val centralSigning = providers.gradleProperty("centralSigning").orNull?.toBooleanStrictOrNull() ?: false
-val appVersionCode = providers.gradleProperty("appVersionCode").orNull?.toIntOrNull() ?: 1
-val appVersionName = providers.gradleProperty("appVersionName").orNull ?: "1.0"
-
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
@@ -11,6 +7,10 @@ plugins {
   alias(libs.plugins.secrets)
   alias(libs.plugins.google.services)
 }
+
+val centralSigning = providers.gradleProperty("centralSigning").orNull?.toBooleanStrictOrNull() ?: false
+val appVersionCode = providers.gradleProperty("appVersionCode").orNull?.toIntOrNull() ?: 1
+val appVersionName = providers.gradleProperty("appVersionName").orNull ?: "1.0"
 
 android {
   namespace = "com.example"
