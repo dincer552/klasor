@@ -1,0 +1,109 @@
+<resources>
+    <string name="app_name">Klasörüm</string>
+
+    <!-- Navigation -->
+    <string name="nav_folders">Klasörler</string>
+    <string name="nav_search">Ara &amp; Son</string>
+    <string name="nav_trash">Çöp Kutusu</string>
+
+    <!-- Common Actions -->
+    <string name="action_new">Yeni</string>
+    <string name="action_create">Oluştur</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">Vazgeç</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_restore">Geri Yükle</string>
+    <string name="action_move">Taşı</string>
+    <string name="action_rename">Yeniden Adlandır</string>
+    <string name="action_edit">Düzenle</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_export">Dışa Aktar</string>
+    <string name="action_open_with">Birlikte Aç</string>
+    <string name="action_pin">Favorilere Ekle</string>
+    <string name="action_unpin">Favorilerden Çıkar</string>
+    <string name="action_move_to_trash">Çöp Kutusuna Taşı</string>
+    <string name="action_delete_permanently">Kalıcı Olarak Sil</string>
+    <string name="action_empty_trash">Çöpü Boşalt</string>
+    <string name="action_more_options">Daha fazla seçenek</string>
+    <string name="action_back">Geri</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_sort">Sırala</string>
+    <string name="action_grid_view">Izgara görünümü</string>
+    <string name="action_list_view">Liste görünümü</string>
+
+    <!-- Home / Explorer -->
+    <string name="root_folder_name">Ana Klasör</string>
+    <string name="hero_title">Arşiviniz Düzenli</string>
+    <string name="hero_subtitle">Tüm klasör ve dosyalarınız yalnızca cihazınızda güvende.</string>
+    <string name="section_favorites">Favoriler</string>
+    <string name="section_folders">Klasörler</string>
+    <string name="section_files">Dosyalar</string>
+    <string name="empty_folder_title">Bu klasör henüz boş</string>
+    <string name="empty_folder_subtitle">Alt klasör oluşturabilir, not yazabilir ya da cihazınızdan fotoğraf ve belge ekleyebilirsiniz.</string>
+    <string name="empty_root_title">İlk klasörünüzü oluşturun</string>
+    <string name="empty_root_subtitle">Belgelerinizi, notlarınızı ve fotoğraflarınızı düzenlemeye hemen başlayın.</string>
+
+    <!-- Quick Create Sheet -->
+    <string name="sheet_create_title">Ne eklemek istersiniz?</string>
+    <string name="create_folder">Yeni Klasör</string>
+    <string name="create_folder_desc">Renkli ve simgeli alt klasör oluştur</string>
+    <string name="create_note">Yeni Not</string>
+    <string name="create_note_desc">Başlıklı metin dosyası (.txt) yaz</string>
+    <string name="import_photo">Fotoğraf Ekle</string>
+    <string name="import_photo_desc">Galeriden görsel kopyala</string>
+    <string name="import_file">Dosya Ekle</string>
+    <string name="import_file_desc">PDF, belge veya herhangi bir dosya seç</string>
+
+    <!-- Folder & File Dialogs -->
+    <string name="dialog_new_folder_title">Yeni Klasör</string>
+    <string name="dialog_edit_folder_title">Klasörü Düzenle</string>
+    <string name="label_folder_name">Klasör adı</string>
+    <string name="label_folder_desc">Kısa açıklama (isteğe bağlı)</string>
+    <string name="label_folder_color">Klasör rengi</string>
+    <string name="label_folder_icon">Klasör simgesi</string>
+    <string name="dialog_rename_title">Yeniden Adlandır</string>
+    <string name="label_file_name">Dosya adı</string>
+    <string name="dialog_move_title">Hedef Klasör Seç</string>
+    <string name="move_here">Buraya Taşı</string>
+    <string name="dialog_delete_perm_title">Kalıcı olarak silinsin mi?</string>
+    <string name="dialog_delete_perm_msg">Bu öğe ve içindeki tüm dosyalar cihazınızdan kalıcı olarak silinecektir. Bu işlem geri alınamaz.</string>
+    <string name="dialog_empty_trash_title">Çöp kutusu boşaltılsın mı?</string>
+    <string name="dialog_empty_trash_msg">Çöp kutusundaki tüm klasör ve dosyalar kalıcı olarak silinecektir.</string>
+
+    <!-- Search & Recent -->
+    <string name="search_placeholder">Klasör, dosya veya not içeriğinde ara…</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_folder">Klasör</string>
+    <string name="filter_note">Not</string>
+    <string name="filter_image">Görsel</string>
+    <string name="filter_document">Belge</string>
+    <string name="section_recent">Son Kullanılanlar</string>
+    <string name="section_results">Arama Sonuçları</string>
+    <string name="empty_search_title">Sonuç bulunamadı</string>
+    <string name="empty_search_subtitle">Farklı bir anahtar kelime deneyin veya filtreyi değiştirin.</string>
+    <string name="empty_recent_title">Henüz son öğe yok</string>
+    <string name="empty_recent_subtitle">Oluşturduğunuz veya açtığınız dosya ve klasörler burada listelenir.</string>
+
+    <!-- Trash -->
+    <string name="empty_trash_title">Çöp kutusu tertemiz</string>
+    <string name="empty_trash_subtitle">Sildiğiniz klasör ve dosyalar geri yüklenebilmeniz için burada tutulur.</string>
+
+    <!-- Sort Options -->
+    <string name="sort_title">Sıralama Ölçütü</string>
+    <string name="sort_name_asc">Ada göre (A–Z)</string>
+    <string name="sort_date_desc">En yeni önce</string>
+    <string name="sort_size_desc">Boyuta göre (Büyükten küçüğe)</string>
+    <string name="sort_type">Türe göre</string>
+
+    <!-- Note Editor -->
+    <string name="note_title_placeholder">Not başlığı</string>
+    <string name="note_body_placeholder">Düşüncelerinizi, listenizi veya metninizi buraya yazın…</string>
+    <string name="note_saved_msg">Not kaydedildi</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_empty_folder_art">Boş klasör illüstrasyonu</string>
+    <string name="cd_header_banner">Klasörüm başlık görseli</string>
+    <string name="cd_image_preview">Fotoğraf önizlemesi</string>
+    <string name="cd_clear_search">Aramayı temizle</string>
+    <string name="cd_pinned_badge">Favori olarak işaretli</string>
+</resources>
