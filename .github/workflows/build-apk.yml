@@ -130,7 +130,30 @@ jobs:
           echo "::add-mask::$TOKEN"
           echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
 
-      - name: Sign APK with the registered Klasör key
+      - name: Automatically bootstrap Klasör signing profile
+        if: steps.oidc.outcome == 'success'
+        env:
+          SIGNING_OIDC_TOKEN: ${{ steps.oidc.outputs.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIGNER_URL="${APK_SIGNING_SERVICE_URL%/}"
+          RESPONSE_FILE="$RUNNER_TEMP/klasor-bootstrap-response.json"
+          HTTP_CODE="$(curl --silent --show-error --max-time 60 \
+            -X POST "$SIGNER_URL/v1/bootstrap" \
+            -H "Authorization: Bearer $SIGNING_OIDC_TOKEN" \
+            -F "key_id=$SIGNING_KEY_ID" \
+            -F "package_name=$PACKAGE_NAME" \
+            -o "$RESPONSE_FILE" \
+            -w "%{http_code}")"
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "::error::Klasör signing profile bootstrap failed (HTTP $HTTP_CODE)."
+            cat "$RESPONSE_FILE"
+            exit 1
+          fi
+          cat "$RESPONSE_FILE"
+
+      - name: Sign APK with the automatically provisioned Klasör key
         if: steps.oidc.outcome == 'success'
         env:
           SIGNING_OIDC_TOKEN: ${{ steps.oidc.outputs.token }}
@@ -146,7 +169,7 @@ jobs:
             -o "$RUNNER_TEMP/klasor-sign-response.bin" \
             -w "%{http_code}")"
           if [ "$HTTP_CODE" != "200" ]; then
-            echo "::error::Central signer rejected Klasör (HTTP $HTTP_CODE). Register the existing Klasör JKS in My App Store first."
+            echo "::error::Central signer rejected Klasör (HTTP $HTTP_CODE). The automatic signing-profile bootstrap did not authorize this repository."
             cat "$RUNNER_TEMP/klasor-sign-response.bin"
             exit 1
           fi
