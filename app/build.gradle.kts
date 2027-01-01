@@ -10,6 +10,12 @@ if (file("google-services.json").exists()) {
   apply(plugin = "com.google.gms.google-services")
 }
 
+// CI supplies version metadata and builds unsigned APKs for the external central signer.
+// Local AI Studio builds keep the existing upload JKS signing path unchanged.
+val centralSigning = providers.gradleProperty("centralSigning").orNull == "true"
+val ciVersionCode = providers.gradleProperty("appVersionCode").orNull?.toIntOrNull()
+val ciVersionName = providers.gradleProperty("appVersionName").orNull
+
 android {
   namespace = "com.example"
   compileSdk = 36
@@ -18,8 +24,8 @@ android {
     applicationId = "com.aistudio.klasorum.vzrkqm"
     minSdk = 24
     targetSdk = 36
-    versionCode = 1
-    versionName = "1.0"
+    versionCode = ciVersionCode ?: 1
+    versionName = ciVersionName ?: "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -49,7 +55,7 @@ android {
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
-      signingConfig = signingConfigs.getByName("release")
+      signingConfig = if (centralSigning) null else signingConfigs.getByName("release")
     }
     debug {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
